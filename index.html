@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lingchu Yang</title>
+<meta name="description" content="Lingchu Yang is a master's student at The University of Tokyo working on theoretical machine learning: transformers, in-context learning, graph learning and kernel methods.">
+<meta name="author" content="Lingchu Yang">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Lingchu Yang">
+<meta property="og:description" content="Master's student at The University of Tokyo working on theoretical machine learning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2333438f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='600' text-anchor='middle' fill='white'%3ELY%3C/text%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Lingchu Yang",
+  "jobTitle": "M.Sc. student",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "The University of Tokyo" },
+  "email": "mailto:yang-lingchu@g.ecc.u-tokyo.ac.jp",
+  "sameAs": ["https://scholar.google.com/citations?user=tP4edsYAAAAJ"]
+}
+</script>
+
+<style>
+  /* STIX Two Text, the typeface of scientific publishing (SIL Open Font License).
+     The two font files sit next to this page, so nothing loads from other sites. */
+  @font-face {
+    font-family: "STIX Two Text";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("stix-two-text.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "STIX Two Text";
+    font-style: italic;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("stix-two-text-italic.woff2") format("woff2");
+  }
+
+  /* Colours: ink and indigo come from the dusk sky in the photo,
+     the green from the lights on the bridge cables. */
+  :root {
+    --paper: #ffffff;
+    --ink: #1c1f2a;
+    --muted: #5d6273;
+    --link: #33438f;
+    --award: #1d7350;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;   /* keeps headings clear of the top bar */
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "STIX Two Text", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Table of contents in the top right corner. */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .toc {
+    max-width: 66rem;
+    margin: 0 auto;
+    padding: 1.1rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: 1.75rem;
+    font-size: 0.95rem;
+  }
+  .toc a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .toc a:hover {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  /* Two columns: profile on the left, everything else on the right. */
+  .page {
+    max-width: 66rem;
+    margin: 0 auto;
+    padding: 2.25rem 2rem 4rem;
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    column-gap: 4.5rem;
+  }
+
+  .profile {
+    position: sticky;
+    top: 5.75rem;
+    align-self: start;
+  }
+  .portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+  }
+  h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 1.4rem 0 0.45rem;
+  }
+  .role {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .contact {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .contact li + li { margin-top: 0.4rem; }
+  .contact a { overflow-wrap: anywhere; }
+
+  .content { max-width: 42rem; }
+  .content > p { margin: 0 0 1rem; }
+
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 3rem 0 1rem;
+  }
+
+  .entries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .entries > li + li { margin-top: 1.5rem; }
+  .entries p { margin: 0; }
+
+  .entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: 1.5rem;
+  }
+  .entry-title { font-weight: 600; }
+  .entry-head .entry-title { flex: 1 1 18rem; }
+  .when {
+    flex: none;
+    color: var(--muted);
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+  .entries .detail { color: var(--muted); }
+  .entries .pub-note {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .entries .award { color: var(--award); }
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.1rem;
+    font-size: 0.95rem;
+  }
+  .entries .pub-links { margin-top: 0.15rem; }
+
+  .content > .footnote {
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .entries.compact > li + li { margin-top: 0.6rem; }
+
+  footer {
+    margin-top: 3.5rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  /* Short windows: let the profile scroll with the page. */
+  @media (max-height: 40rem) {
+    .profile { position: static; }
+  }
+
+  /* Phones and narrow windows: one column, photo beside the name. */
+  @media (max-width: 52rem) {
+    body { font-size: 1rem; }
+    html { scroll-padding-top: 3.75rem; }
+    .toc {
+      column-gap: 1.5rem;
+      padding: 0.8rem 1.25rem;
+      font-size: 0.9rem;
+    }
+    .page {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 2rem;
+      padding: 1.25rem 1.25rem 3rem;
+    }
+    .profile {
+      position: static;
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      column-gap: 1.25rem;
+      align-items: end;
+    }
+    h1 { font-size: 1.7rem; margin-top: 0; }
+    .contact { grid-column: 1 / -1; }
+    h2 { margin-top: 2.5rem; }
+    .entry-head { display: block; }
+  }
+
+  /* Phones: spread the table of contents across the full width. */
+  @media (max-width: 35rem) {
+    .toc { justify-content: space-between; column-gap: 0.5rem; font-size: 0.85rem; }
+    .toc .home { display: none; }
+  }
+  @media (max-width: 23.4rem) {
+    .toc { padding-left: 1rem; padding-right: 1rem; column-gap: 0.3rem; font-size: 0.8rem; }
+  }
+  @media (max-width: 20.9rem) {
+    .toc { column-gap: 0.25rem; font-size: 0.74rem; }
+  }
+
+  @media print {
+    .topbar { display: none; }
+    .profile { position: static; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+
+<body id="top">
+
+<!-- ============ Table of contents (top right, stays visible while scrolling) ============ -->
+<header class="topbar">
+  <nav class="toc" aria-label="Sections">
+    <a class="home" href="#top">About</a>
+    <a href="#publications">Publications</a>
+    <a href="#research">Research</a>
+    <a href="#education">Education</a>
+    <a href="#honors">Honors</a>
+    <a href="photography.html">Photography</a>
+  </nav>
+</header>
+
+<div class="page">
+
+  <!-- ============ Profile (left column) ============ -->
+  <aside class="profile">
+    <img class="portrait" src="profile.jpg" width="848" height="926"
+         alt="Lingchu Yang looking out over the water at dusk, beside a suspension bridge">
+    <div class="ident">
+      <h1>Lingchu Yang</h1>
+      <p class="role">M.Sc. student in Information Science and Technology, The University of Tokyo</p>
+    </div>
+    <ul class="contact">
+      <li><a href="mailto:yang-lingchu@g.ecc.u-tokyo.ac.jp">yang-lingchu@g.ecc.u-tokyo.ac.jp</a></li>
+      <li><a href="https://scholar.google.com/citations?user=tP4edsYAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="Lingchu_Yang_CV.pdf">Curriculum vitae (PDF)</a></li>
+      <!-- To add more links, copy a line, for example:
+      <li><a href="https://github.com/YOUR-USERNAME">GitHub</a></li>
+      -->
+    </ul>
+  </aside>
+
+  <!-- ============ Main content (right column) ============ -->
+  <main class="content">
+
+    <p>I am a master's student in Information Science and Technology at The University of Tokyo, where I work with Prof. <a href="https://www.u-tokyo.ac.jp/focus/en/people/people100471.html">Masaki Ito</a> in the Ito Laboratory. I also collaborate with Prof. <a href="https://cs.cit.tum.de/tfai/people/debarghya-ghoshdastidar">Debarghya Ghoshdastidar</a> and the Theoretical Foundations of Artificial Intelligence Lab at the Technical University of Munich, where I was an exchange student from April to September 2026.</p>
+
+    <p>My research is in theoretical machine learning. I study transformer architectures, their training dynamics and in-context learning, along with graph machine learning, using statistical methods.</p>
+
+    <!-- ============ Publications ============
+         To add a paper, copy one whole <li> ... </li> block and edit it. -->
+    <h2 id="publications">Publications</h2>
+    <ul class="entries">
+      <li>
+        <p class="entry-title">Gaussian Process Limit Reveals Structural Benefits of Graph Transformers</p>
+        <p>Nil Ayday*, <strong>Lingchu Yang</strong>*, Debarghya Ghoshdastidar</p>
+        <p class="detail"><em>Conference on Uncertainty in Artificial Intelligence (UAI)</em>, 2026</p>
+        <p class="award">Oral presentation, Best Paper Honorable Mention</p>
+        <p class="pub-links">
+          <a href="https://proceedings.mlr.press/v337/ayday26a.html">Paper</a>
+          <a href="https://arxiv.org/abs/2603.17569">arXiv</a>
+          <a href="https://github.com/MDK231/Graph-Transformer-GP">Code</a>
+        </p>
+        <p class="pub-note">We prove that randomly initialized graph transformers converge to Gaussian processes in the infinite-width limit and derive the corresponding covariance kernels. The kernels show how graph heterophily, network depth and oversmoothing affect these models, and experiments compare them with message-passing graph neural networks.</p>
+      </li>
+      <li>
+        <p class="entry-title">Zolint at WMT 2026: A Multitask LLM Submission for the Low-Resource Ukrainian Track</p>
+        <p><strong>Lingchu Yang</strong>*, Zitong Fu*, Kathy Hämmerl, Masaki Ito</p>
+        <p class="detail"><em>Conference on Machine Translation (WMT)</em>, co-located with EMNLP, 2026</p>
+        <p class="award">First place in the Ukrainian track</p>
+        <p class="pub-links">
+          <a href="https://aclanthology.org/2026.wmt-main.213/">Paper</a>
+          <a href="https://github.com/vanessafu/nlp-2026-low-resource-ukrainian-mt-qa">Code</a>
+        </p>
+        <p class="pub-note">A single multitask language model for Ukrainian, fine-tuned in two stages, that handles machine translation, question answering, spelling and grammar correction, and mathematical reasoning.</p>
+      </li>
+      <li>
+        <p class="entry-title">When Do Structured Prompts Help In-Context Learning? A Relevance–Redundancy Theory of In-Context Prediction</p>
+        <p><strong>Lingchu Yang</strong>, Zhengyou Han, Masaki Ito</p>
+        <p class="detail">Under review</p>
+        <p class="pub-note">A theory of when structured prompts help in-context prediction, based on the trade-off between relevance and redundancy.</p>
+      </li>
+    </ul>
+    <p class="footnote">* Equal contribution</p>
+
+    <!-- ============ Research Collaboration ============ -->
+    <h2 id="research">Research Collaboration</h2>
+    <ul class="entries compact">
+      <li>
+        <div class="entry-head">
+          <p class="entry-title">Theoretical Foundations of Artificial Intelligence Lab, Technical University of Munich</p>
+          <p class="when">Aug 2025 – present</p>
+        </div>
+        <p class="detail">Research collaborator, with Prof. <a href="https://cs.cit.tum.de/tfai/people/debarghya-ghoshdastidar">Debarghya Ghoshdastidar</a></p>
+      </li>
+      <li>
+        <div class="entry-head">
+          <p class="entry-title">TUM Heilbronn Natural Language Processing Research Group</p>
+          <p class="when">Apr 2026 – Aug 2026</p>
+        </div>
+        <p class="detail">Research student, with Prof. Dr. <a href="https://alexfraser.github.io">Alexander Fraser</a></p>
+      </li>
+    </ul>
+
+    <!-- ============ Education ============ -->
+    <h2 id="education">Education</h2>
+    <ul class="entries compact">
+      <li>
+        <div class="entry-head">
+          <p class="entry-title">The University of Tokyo</p>
+          <p class="when">Apr 2025 – Mar 2027</p>
+        </div>
+        <p class="detail">M.Sc. in Information Science and Technology (expected)</p>
+      </li>
+      <li>
+        <div class="entry-head">
+          <p class="entry-title">Technical University of Munich</p>
+          <p class="when">Apr 2026 – Sep 2026</p>
+        </div>
+        <p class="detail">Exchange student, Informatics</p>
+      </li>
+      <li>
+        <div class="entry-head">
+          <p class="entry-title">Hainan University</p>
+          <p class="when">Sep 2020 – Jun 2024</p>
+        </div>
+        <p class="detail">B.Eng. in Data Science</p>
+      </li>
+    </ul>
+
+    <!-- ============ Honors and Service ============ -->
+    <h2 id="honors">Honors and Service</h2>
+    <ul class="entries compact">
+      <li>
+        <div class="entry-head">
+          <p class="entry-title">Best Paper Honorable Mention, UAI 2026</p>
+          <p class="when">Aug 2026</p>
+        </div>
+        <p class="detail">42nd Conference on Uncertainty in Artificial Intelligence, Amsterdam</p>
+      </li>
+      <li>
+        <div class="entry-head">
+          <p class="entry-title">First place, Ukrainian track, WMT 2026</p>
+          <p class="when">2026</p>
+        </div>
+        <p class="detail">Shared Task on Multitask LLMs with Limited Resources</p>
+      </li>
+      <li>
+        <div class="entry-head">
+          <p class="entry-title">Reviewer, ICLR 2027</p>
+          <p class="when">2026</p>
+        </div>
+        <p class="detail">International Conference on Learning Representations</p>
+      </li>
+    </ul>
+
+    <footer>Last updated December 2026</footer>
+
+  </main>
+</div>
+</body>
+</html>
