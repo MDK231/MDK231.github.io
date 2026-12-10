@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photography – Lingchu Yang</title>
+<meta name="description" content="Photographs by Lingchu Yang.">
+<meta name="author" content="Lingchu Yang">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2333438f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='600' text-anchor='middle' fill='white'%3ELY%3C/text%3E%3C/svg%3E">
+
+<style>
+  /* Same typeface and colours as the home page (index.html). */
+  @font-face {
+    font-family: "STIX Two Text";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("stix-two-text.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "STIX Two Text";
+    font-style: italic;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("stix-two-text-italic.woff2") format("woff2");
+  }
+
+  :root {
+    --paper: #ffffff;
+    --ink: #1c1f2a;
+    --muted: #5d6273;
+    --link: #33438f;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+  html:has(dialog[open]) { overflow: hidden; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "STIX Two Text", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Top bar, same as the home page. */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .toc {
+    max-width: 66rem;
+    margin: 0 auto;
+    padding: 1.1rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: 1.75rem;
+    font-size: 0.95rem;
+  }
+  .toc a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .toc a:hover,
+  .toc a[aria-current="page"] {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  .page {
+    max-width: 66rem;
+    margin: 0 auto;
+    padding: 2.25rem 2rem 4rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 0 0.35rem;
+  }
+  .byline {
+    margin: 0 0 2.25rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* Gallery: rows of equal height. Each photo's width follows its own
+     proportions (--r = width / height, filled in automatically by the
+     script at the bottom of this file). */
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem 1rem;
+  }
+  .gallery figure {
+    --r: 1.5;
+    margin: 0;
+    flex: var(--r) 1 calc(var(--r) * 17rem);
+    max-width: calc(var(--r) * 30rem);
+    min-width: 0;
+  }
+  .gallery a { display: block; }
+  .gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--r);
+    object-fit: cover;
+    border-radius: 3px;
+    background: #eceef2;
+  }
+  .gallery figcaption {
+    margin-top: 0.45rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  footer {
+    margin-top: 3.5rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  /* Enlarged view, opened by clicking a photo. */
+  .viewer {
+    border: 0;
+    padding: 1rem;
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    background: #14161e;
+    color: #eceef2;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .viewer[open] { display: flex; }
+  .viewer::backdrop { background: transparent; }
+  .viewer img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100% - 5.5rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 2px;
+  }
+  .viewer-caption {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .viewer-controls {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .viewer button {
+    font: inherit;
+    font-size: 0.9rem;
+    color: inherit;
+    background: none;
+    border: 1px solid rgba(236, 238, 242, 0.35);
+    border-radius: 3px;
+    padding: 0.25rem 0.8rem;
+    cursor: pointer;
+  }
+  .viewer button:hover { border-color: #eceef2; }
+  .viewer button:focus-visible { outline-color: #eceef2; }
+
+  /* Tablets and phones. */
+  @media (max-width: 52rem) {
+    body { font-size: 1rem; }
+    .toc {
+      column-gap: 1.5rem;
+      padding: 0.8rem 1.25rem;
+      font-size: 0.9rem;
+    }
+    .page { padding: 1.25rem 1.25rem 3rem; }
+    h1 { font-size: 1.7rem; }
+  }
+  @media (max-width: 40rem) {
+    .gallery figure {
+      flex-basis: 100%;
+      max-width: none;
+    }
+  }
+  @media (max-width: 35rem) {
+    .toc { justify-content: space-between; column-gap: 0.5rem; font-size: 0.85rem; }
+    .toc .home { display: none; }
+  }
+  @media (max-width: 23.4rem) {
+    .toc { padding-left: 1rem; padding-right: 1rem; column-gap: 0.3rem; font-size: 0.8rem; }
+  }
+  @media (max-width: 20.9rem) {
+    .toc { column-gap: 0.25rem; font-size: 0.74rem; }
+  }
+
+  @media print {
+    .topbar { display: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <nav class="toc" aria-label="Site">
+    <a class="home" href="index.html">About</a>
+    <a href="index.html#publications">Publications</a>
+    <a href="index.html#research">Research</a>
+    <a href="index.html#education">Education</a>
+    <a href="index.html#honors">Honors</a>
+    <a href="photography.html" aria-current="page">Photography</a>
+  </nav>
+</header>
+
+<main class="page">
+
+  <h1>Photography</h1>
+  <p class="byline">Photos by <a href="index.html">Lingchu Yang</a></p>
+
+  <!-- ============ Photos ============
+       To add a photo: upload the image to the "photos" folder, copy one whole
+       <figure> ... </figure> block, and change the file name (it appears twice),
+       the description in alt="..." and the caption. The numbers in width, height
+       and --r do not need to be exact; the page corrects them when the photo loads. -->
+  <div class="gallery">
+
+    <figure style="--r: 0.7101">
+      <a href="photos/2026-12-kyoto.jpg"><img src="photos/2026-12-kyoto.jpg" width="747" height="1052" alt="Red maple leaves over a shrine path with vermilion gates and paper lanterns in Kyoto"></a>
+      <figcaption>Kyoto, December 2026</figcaption>
+    </figure>
+
+    <figure style="--r: 1.5">
+      <a href="photos/2026-04-kyoto.jpg"><img src="photos/2026-04-kyoto.jpg" width="1086" height="724" alt="Cherry blossoms and fresh green maples seen from above, with people walking on a wet path, in Kyoto"></a>
+      <figcaption>Kyoto, April 2026</figcaption>
+    </figure>
+
+    <figure style="--r: 1.4859">
+      <a href="photos/2026-05-munich.jpg"><img src="photos/2026-05-munich.jpg" width="2000" height="1346" loading="lazy" alt="A gravel avenue between two rows of trees, one green and one in red blossom, in Munich"></a>
+      <figcaption>Munich, May 2026</figcaption>
+    </figure>
+
+    <figure style="--r: 1.5">
+      <a href="photos/2026-05-paris.jpg"><img src="photos/2026-05-paris.jpg" width="1086" height="724" loading="lazy" alt="A river boat approaching a stone bridge at sunset in Paris"></a>
+      <figcaption>Paris, May 2026</figcaption>
+    </figure>
+
+    <figure style="--r: 1.2">
+      <a href="photos/2026-06-prague.jpg"><img src="photos/2026-06-prague.jpg" width="972" height="810" loading="lazy" alt="Two people, seen from behind, looking out over the rooftops and church spires of Prague"></a>
+      <figcaption>Prague, June 2026</figcaption>
+    </figure>
+
+    <figure style="--r: 1.727">
+      <a href="photos/2026-06-vienna.jpg"><img src="photos/2026-06-vienna.jpg" width="1164" height="674" loading="lazy" alt="A street musician playing guitar beside a fountain at dusk in Vienna"></a>
+      <figcaption>Vienna, June 2026</figcaption>
+    </figure>
+
+    <figure style="--r: 1.5">
+      <a href="photos/2026-09-chongqing.jpg"><img src="photos/2026-09-chongqing.jpg" width="1086" height="724" loading="lazy" alt="Sunset behind a skyline of high-rise buildings across the river in Chongqing"></a>
+      <figcaption>Chongqing, September 2026</figcaption>
+    </figure>
+
+    <figure style="--r: 0.6667">
+      <a href="photos/2026-10-budapest.jpg"><img src="photos/2026-10-budapest.jpg" width="724" height="1086" loading="lazy" alt="The illuminated parliament building at night across the river, behind a glass of sparkling wine, in Budapest"></a>
+      <figcaption>Budapest, October 2026</figcaption>
+    </figure>
+
+  </div>
+
+  <footer>Photos © 2026 Lingchu Yang</footer>
+
+</main>
+
+<!-- Enlarged view -->
+<dialog class="viewer" aria-label="Photo viewer">
+  <img alt="">
+  <p class="viewer-caption"></p>
+  <div class="viewer-controls">
+    <button type="button" data-step="-1">Previous</button>
+    <button type="button" data-step="1">Next</button>
+    <button type="button" data-close>Close</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var figures = Array.prototype.slice.call(document.querySelectorAll('.gallery figure'));
+  var viewer = document.querySelector('.viewer');
+  var big = viewer.querySelector('img');
+  var caption = viewer.querySelector('.viewer-caption');
+  var current = 0;
+
+  function show(i) {
+    current = (i + figures.length) % figures.length;
+    var fig = figures[current];
+    big.src = fig.querySelector('a').href;
+    big.alt = fig.querySelector('img').alt;
+    caption.textContent = fig.querySelector('figcaption').textContent;
+  }
+
+  figures.forEach(function (fig, i) {
+    var img = fig.querySelector('img');
+
+    // Match each photo's box to its real proportions.
+    function fit() {
+      if (img.naturalWidth) {
+        fig.style.setProperty('--r', (img.naturalWidth / img.naturalHeight).toFixed(4));
+      }
+    }
+    if (img.complete) { fit(); } else { img.addEventListener('load', fit); }
+
+    // Click a photo to enlarge it.
+    fig.querySelector('a').addEventListener('click', function (e) {
+      if (!viewer.showModal) { return; }   // very old browsers simply open the image
+      e.preventDefault();
+      show(i);
+      viewer.showModal();
+    });
+  });
+
+  viewer.addEventListener('click', function (e) {
+    var step = e.target.getAttribute('data-step');
+    if (step) {
+      show(current + Number(step));
+    } else if (e.target === viewer || e.target.hasAttribute('data-close')) {
+      viewer.close();
+    }
+  });
+
+  viewer.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { show(current - 1); }
+    if (e.key === 'ArrowRight') { show(current + 1); }
+  });
+})();
+</script>
+
+</body>
+</html>
